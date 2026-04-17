@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gamified Loyalty — UI Mockup</title>
+  <style>
+    /* ─── RESET & TOKENS ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0f0f1e;
+      --surface:  #16162e;
+      --surface2: #1e1e3c;
+      --surface3: #252550;
+      --border:   rgba(255,255,255,0.07);
+      --gold:     #f5d84b;
+      --gold2:    #fbbf24;
+      --blue:     #60a5fa;
+      --cyan:     #22d3ee;
+      --green:    #4ade80;
+      --red:      #f87171;
+      --purple:   #c084fc;
+      --pink:     #f472b6;
+      --orange:   #fb923c;
+      --text:     #e2e8f0;
+      --muted:    #64748b;
+      --radius:   14px;
+      --radius-sm:8px;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── DEMO TOOLBAR ─── */
+    .demo-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 9999;
+      background: #0a0a18;
+      border-bottom: 1px solid rgba(245,216,75,0.25);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .demo-bar span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-right: 4px;
+    }
+    .demo-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 100px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: var(--surface2);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 150ms;
+    }
+    .demo-btn:hover { background: var(--surface3); border-color: var(--gold); color: var(--gold); }
+    .demo-btn.active { background: rgba(245,216,75,0.15); border-color: var(--gold); color: var(--gold); }
+    .demo-sep { width: 1px; height: 24px; background: var(--border); }
+
+    /* ─── PAGE WRAPPER ─── */
+    .page { padding-top: 56px; }
+
+    /* ─── FAKE BROWSER CHROME ─── */
+    .browser-chrome {
+      max-width: 1200px;
+      margin: 30px auto;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05);
+    }
+    .browser-bar {
+      background: #1a1a2e;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .browser-dots { display: flex; gap: 6px; }
+    .browser-dots span {
+      width: 12px; height: 12px; border-radius: 50%;
+    }
+    .browser-dots span:nth-child(1) { background: #ef4444; }
+    .browser-dots span:nth-child(2) { background: #f59e0b; }
+    .browser-dots span:nth-child(3) { background: #22c55e; }
+    .browser-url {
+      flex: 1;
+      background: #0f0f1e;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .browser-url::before { content: '🔒'; font-size: 0.7rem; }
+
+    /* ─── SITE HEADER ─── */
+    .site-header {
+      background: linear-gradient(135deg, #13132a 0%, #1a1a38 100%);
+      border-bottom: 2px solid rgba(245,216,75,0.2);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .site-logo {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: -0.5px;
+    }
+    .site-logo span { color: var(--text); }
+    .site-nav { display: flex; gap: 24px; }
+    .site-nav a {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 150ms;
+    }
+    .site-nav a:hover { color: var(--text); }
+    .site-nav a.active { color: var(--text); }
+    .site-nav-icons { display: flex; gap: 16px; align-items: center; }
+    .cart-icon {
+      position: relative;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -6px; right: -6px;
+      background: var(--gold);
+      color: #000;
+      font-size: 0.6rem;
+      font-weight: 900;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .user-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ─── MAIN LAYOUT ─── */
+    .wc-account-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px 24px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 28px;
+    }
+
+    /* ─── WC ACCOUNT SIDEBAR ─── */
+    .wc-sidebar {
+      position: sticky;
+      top: 80px;
+      align-self: start;
+    }
+    .wc-sidebar-menu {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .wc-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      font-size: 0.875rem;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      transition: all 150ms;
+      text-decoration: none;
+    }
+    .wc-menu-item:last-child { border-bottom: none; }
+    .wc-menu-item:hover { background: var(--surface2); color: var(--text); }
+    .wc-menu-item.active {
+      background: rgba(245,216,75,0.08);
+      color: var(--gold);
+      border-left: 3px solid var(--gold);
+      padding-left: 15px;
+    }
+    .wc-menu-item .menu-icon { font-size: 1rem; flex-shrink: 0; }
+    .wc-menu-item .menu-badge {
+      margin-left: auto;
+      background: var(--gold);
+      color: #000;
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 100px;
+    }
+
+    /* User info in sidebar */
+    .sidebar-user {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .sidebar-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin: 0 auto 12px;
+      border: 3px solid var(--gold);
+    }
+    .sidebar-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .sidebar-level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245,216,75,0.1);
+      border: 1px solid rgba(245,216,75,0.3);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    /* ─── MAIN CONTENT AREA ─── */
+    .wc-content {}
+
+    /* ─── SCREEN PANELS ─── */
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* ════════════════════════════════════════
+       SCREEN 1 — LOYALTY DASHBOARD
+    ════════════════════════════════════════ */
+
+    /* Hero banner */
+    .loyalty-hero {
+      background: linear-gradient(135deg, #1a1238 0%, #0f1f40 50%, #1a1238 100%);
+      border: 1px solid rgba(245,216,75,0.2);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .loyalty-hero::before {
+      content: '';
+      position: absolute;
+      top: -40%; right: -10%;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,216,75,0.06) 0%, transparent 70%);
+    }
+    .loyalty-hero::after {
+      content: '⚡';
+      position: absolute;
+      right: 32px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 5rem;
+      opacity: 0.06;
+    }
+    .hero-level-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .hero-level-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 0 20px rgba(245,158,11,0.4), 0 0 0 4px rgba(245,158,11,0.15);
+      flex-shrink: 0;
+    }
+    .hero-level-info {}
+    .hero-level-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+    .hero-level-name {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .hero-level-since {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* EXP bar */
+    .exp-bar-wrap {
+      margin-bottom: 8px;
+    }
+    .exp-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+    .exp-bar-labels .exp-current { color: var(--gold); font-weight: 700; }
+    .exp-bar-labels .exp-next { color: var(--text); }
+    .exp-bar-track {
+      height: 18px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 100px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .exp-bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 40%, var(--gold) 100%);
+      position: relative;
+      transition: width 1.4s cubic-bezier(0.23, 1, 0.32, 1);
+      box-shadow: 0 0 12px rgba(34,211,238,0.5);
+    }
+    .exp-bar-fill::after {
+      content: '';
+      position: absolute;
+      top: 3px; left: 8px; right: 8px;
+      height: 4px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 100px;
+    }
+    .exp-bar-fill .exp-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+      background-size: 200% 100%;
+      animation: shimmer 2s infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .exp-bar-percent {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: right;
+      margin-top: 6px;
+    }
+    .exp-bar-percent strong { color: var(--cyan); }
+
+    /* stat pills */
+    .stat-pills {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .stat-pill .sp-icon { font-size: 1.1rem; }
+    .stat-pill .sp-val { font-size: 1rem; font-weight: 800; color: var(--text); line-height: 1; }
+    .stat-pill .sp-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+    /* ─── SECTION TITLES ─── */
+    .sec-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ─── LEVEL ROADMAP ─── */
+    .level-roadmap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .level-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .level-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: all 150ms;
+      cursor: default;
+      position: relative;
+    }
+    .level-row.unlocked {
+      background: rgba(74,222,128,0.05);
+      border-color: rgba(74,222,128,0.15);
+    }
+    .level-row.current {
+      background: rgba(245,216,75,0.08);
+      border-color: rgba(245,216,75,0.3);
+      box-shadow: 0 0 0 1px rgba(245,216,75,0.1);
+    }
+    .level-row.locked {
+      opacity: 0.45;
+    }
+    .level-row:hover:not(.locked) {
+      background: var(--surface2);
+      border-color: var(--border);
+    }
+    .lr-icon {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .lr-num {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--muted);
+      width: 30px;
+      flex-shrink: 0;
+    }
+    .lr-info { flex: 1; }
+    .lr-name { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+    .lr-exp  { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .lr-reward {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .lr-reward.active { background: rgba(245,216,75,0.1); border-color: rgba(245,216,75,0.3); color: var(--gold); }
+    .lr-status {
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .current-marker {
+      position: absolute;
+      right: -1px; top: 50%;
+      transform: translateY(-50%);
+      width: 4px; height: 70%;
+      background: var(--gold);
+      border-radius: 0 3px 3px 0;
+    }
+
+    /* ─── RECENT ACTIVITY ─── */
+    .activity-feed {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .activity-list { display: flex; flex-direction: column; gap: 2px; }
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 10px;
+      border-radius: var(--radius-sm);
+      transition: background 150ms;
+    }
+    .activity-item:hover { background: var(--surface2); }
+    .ai-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .ai-icon.purchase { background: rgba(96,165,250,0.15); border: 1px solid rgba(96,165,250,0.3); }
+    .ai-icon.levelup  { background: rgba(245,216,75,0.15); border: 1px solid rgba(245,216,75,0.3); }
+    .ai-icon.reward   { background: rgba(74,222,128,0.15); border: 1px solid rgba(74,222,128,0.3); }
+    .ai-info { flex: 1; }
+    .ai-label { font-size: 0.875rem; color: var(--text); font-weight: 500; }
+    .ai-date  { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .ai-exp {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .ai-exp.neg { color: var(--red); }
+
+    /* ─── REWARDS GRID ─── */
+    .rewards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .reward-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      transition: all 200ms;
+    }
+    .reward-card.claimed {
+      border-color: rgba(74,222,128,0.3);
+      background: rgba(74,222,128,0.04);
+    }
+    .reward-card.pending {
+      border-color: rgba(245,216,75,0.3);
+      background: rgba(245,216,75,0.04);
+      animation: pulse-gold 2s infinite;
+    }
+    @keyframes pulse-gold {
+      0%,100% { box-shadow: 0 0 0 0 rgba(245,216,75,0); }
+      50%      { box-shadow: 0 0 0 4px rgba(245,216,75,0.15); }
+    }
+    .reward-card.locked {
+      opacity: 0.4;
+    }
+    .rc-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+    .rc-title { font-size: 0.88rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .rc-sub   { font-size: 0.75rem; color: var(--muted); }
+    .rc-badge {
+      position: absolute;
+      top: 10px; right: 10px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+    .rc-badge.claimed-b { background: rgba(74,222,128,0.15); border: 1px solid rgba(74,222,128,0.3); color: var(--green); }
+    .rc-badge.new-b     { background: rgba(245,216,75,0.15); border: 1px solid rgba(245,216,75,0.3); color: var(--gold); animation: blink 1s step-end infinite; }
+    .rc-badge.locked-b  { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--muted); }
+    @keyframes blink { 50% { opacity: 0; } }
+    .rc-btn {
+      margin-top: 12px;
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 100px;
+      border: 1px solid rgba(245,216,75,0.4);
+      background: rgba(245,216,75,0.1);
+      color: var(--gold);
+      cursor: pointer;
+      transition: all 150ms;
+    }
+    .rc-btn:hover { background: rgba(245,216,75,0.2); }
+
+    /* ════════════════════════════════════════
+       SCREEN 2 — LEVEL-UP MODAL
+    ════════════════════════════════════════ */
+    .modal-overlay {
+      background: rgba(0,0,0,0.85);
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+    }
+    .modal-overlay::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, rgba(245,216,75,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    /* Confetti dots */
+    .confetti-dot {
+      position: absolute;
+      width: 8px; height: 8px;
+      border-radius: 2px;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(500px) rotate(720deg); opacity: 0; }
+    }
+
+    .level-up-modal {
+      background: linear-gradient(135deg, #1a1238 0%, #0f1f40 100%);
+      border: 2px solid rgba(245,216,75,0.4);
+      border-radius: 20px;
+      padding: 48px 40px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 0 60px rgba(245,216,75,0.15), 0 32px 64px rgba(0,0,0,0.6);
+      animation: modal-in 0.5s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes modal-in {
+      from { transform: scale(0.7); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+    .modal-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .modal-level-icon {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      margin: 0 auto 20px;
+      box-shadow: 0 0 40px rgba(245,158,11,0.5), 0 0 0 8px rgba(245,158,11,0.1);
+      animation: bounce-icon 0.8s cubic-bezier(0.34,1.56,0.64,1) 0.3s both;
+    }
+    @keyframes bounce-icon {
+      from { transform: scale(0) rotate(-20deg); }
+      to   { transform: scale(1) rotate(0deg); }
+    }
+    .modal-level-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .modal-level-name {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 6px;
+      text-shadow: 0 0 20px rgba(245,216,75,0.4);
+    }
+    .modal-level-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .modal-divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 28px;
+    }
+    .modal-reward-box {
+      background: rgba(245,216,75,0.07);
+      border: 1px solid rgba(245,216,75,0.25);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+    .modal-reward-label {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .modal-reward-value {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+    .modal-reward-code {
+      font-size: 0.88rem;
+      font-family: monospace;
+      color: var(--gold);
+      background: rgba(0,0,0,0.3);
+      padding: 6px 16px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: 8px;
+      border: 1px dashed rgba(245,216,75,0.3);
+      letter-spacing: 2px;
+    }
+    .modal-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #000;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 150ms;
+      margin-bottom: 12px;
+    }
+    .modal-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,216,75,0.3); }
+    .modal-btn-ghost {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 10px;
+      border-radius: 12px;
+      width: 100%;
+      cursor: pointer;
+      transition: all 150ms;
+    }
+    .modal-btn-ghost:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+
+    /* stars */
+    .modal-stars {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .modal-stars span { font-size: 1.2rem; animation: star-pop 0.4s cubic-bezier(0.34,1.56,0.64,1) both; }
+    .modal-stars span:nth-child(2) { animation-delay: 0.1s; }
+    .modal-stars span:nth-child(3) { animation-delay: 0.2s; }
+    @keyframes star-pop { from { transform: scale(0); } to { transform: scale(1); } }
+
+    /* ════════════════════════════════════════
+       SCREEN 3 — EXP EARN NOTIFICATION
+    ════════════════════════════════════════ */
+    .notif-demo {
+      position: relative;
+      min-height: 500px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    /* blurred background of "a page" */
+    .notif-bg {
+      padding: 32px;
+      filter: blur(3px);
+      opacity: 0.4;
+    }
+    .notif-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 24px;
+      gap: 12px;
+    }
+    /* Toast notification */
+    .toast {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 320px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      animation: slide-in 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    .toast:nth-child(2) { animation-delay: 0.2s; }
+    .toast:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes slide-in {
+      from { transform: translateX(120px); opacity: 0; }
+      to   { transform: translateX(0);     opacity: 1; }
+    }
+    .toast-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .toast-icon.exp   { background: rgba(96,165,250,0.15); border: 1px solid rgba(96,165,250,0.3); }
+    .toast-icon.level { background: rgba(245,216,75,0.15); border: 1px solid rgba(245,216,75,0.3); }
+    .toast-icon.reward{ background: rgba(74,222,128,0.15); border: 1px solid rgba(74,222,128,0.3); }
+    .toast-info { flex: 1; }
+    .toast-title { font-size: 0.88rem; font-weight: 700; color: var(--text); }
+    .toast-sub   { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .toast-exp {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--green);
+    }
+    .toast-exp.level { color: var(--gold); font-size: 0.9rem; }
+    .toast-close {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    /* order success banner */
+    .order-success {
+      background: rgba(74,222,128,0.08);
+      border: 1px solid rgba(74,222,128,0.25);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 16px 32px;
+    }
+    .os-icon { font-size: 1.5rem; }
+    .os-info {}
+    .os-title { font-weight: 700; color: var(--green); font-size: 0.95rem; }
+    .os-sub   { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .os-exp   { margin-left: auto; text-align: right; }
+    .os-exp-val { font-size: 1.3rem; font-weight: 900; color: var(--gold); }
+    .os-exp-lbl { font-size: 0.72rem; color: var(--muted); }
+
+    /* ─── FOOTER ─── */
+    .site-footer {
+      background: #0a0a16;
+      border-top: 1px solid var(--border);
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 800px) {
+      .wc-account-wrap { grid-template-columns: 1fr; }
+      .wc-sidebar { position: static; }
+      .level-up-modal { padding: 32px 24px; }
+    }
+
+    /* ─── UTILITY ─── */
+    .flex { display: flex; }
+    .gap-2 { gap: 8px; }
+    .mt-4 { margin-top: 16px; }
+    .text-muted { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     DEMO TOOLBAR — switch between screens
+══════════════════════════════════════════════ -->
+<div class="demo-bar">
+  <span>MOCKUP</span>
+  <div class="demo-sep"></div>
+  <button class="demo-btn active" onclick="showScreen('dashboard')">📊 Loyalty Dashboard</button>
+  <button class="demo-btn" onclick="showScreen('levelup')">🎉 Level-Up Modal</button>
+  <button class="demo-btn" onclick="showScreen('notifications')">🔔 EXP Toast Notifications</button>
+  <div class="demo-sep"></div>
+  <button class="demo-btn" onclick="simulateExpGain()">⚡ Simulate EXP Gain</button>
+  <button class="demo-btn" onclick="cycleLevel()">🔄 Cycle Level</button>
+  <div class="demo-sep"></div>
+  <a href="project-flow.html" class="demo-btn" style="text-decoration:none;">📋 Project Flow →</a>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     BROWSER CHROME WRAPPER
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="browser-chrome">
+
+    <!-- fake browser bar -->
+    <div class="browser-bar">
+      <div class="browser-dots">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="browser-url">yourstore.com/my-account/loyalty/</div>
+    </div>
+
+    <!-- ─ SITE HEADER ─ -->
+    <div class="site-header">
+      <div class="site-logo">Poke<span>Shop</span></div>
+      <nav class="site-nav">
+        <a href="#">Shop</a>
+        <a href="#">Collections</a>
+        <a href="#">About</a>
+        <a href="#" class="active">My Account</a>
+      </nav>
+      <div class="site-nav-icons">
+        <div class="cart-icon">🛒<div class="cart-badge">2</div></div>
+        <div class="user-avatar">AS</div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         MAIN LAYOUT
+    ══════════════════════════════════════════ -->
+    <div class="wc-account-wrap">
+
+      <!-- SIDEBAR -->
+      <aside class="wc-sidebar">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">🔥</div>
+          <div class="sidebar-name">Alex Storm</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;margin-bottom:10px;">alex@example.com</div>
+          <div class="sidebar-level-badge" id="sidebar-badge">⚡ Lv.5 — Blazer</div>
+        </div>
+        <nav class="wc-sidebar-menu">
+          <a class="wc-menu-item"><div class="menu-icon">🏠</div>Dashboard</a>
+          <a class="wc-menu-item"><div class="menu-icon">📦</div>Orders</a>
+          <a class="wc-menu-item"><div class="menu-icon">📍</div>Addresses</a>
+          <a class="wc-menu-item"><div class="menu-icon">🎫</div>Coupons <div class="menu-badge">3</div></a>
+          <a class="wc-menu-item active"><div class="menu-icon">⚡</div>My Level</a>
+          <a class="wc-menu-item"><div class="menu-icon">⚙️</div>Account Details</a>
+          <a class="wc-menu-item"><div class="menu-icon">🚪</div>Logout</a>
+        </nav>
+      </aside>
+
+      <!-- ═══ CONTENT ═══ -->
+      <main class="wc-content">
+
+        <!-- ─────────────────────────────────────────
+             SCREEN 1: LOYALTY DASHBOARD
+        ───────────────────────────────────────── -->
+        <div class="screen active" id="screen-dashboard">
+
+          <!-- Hero / EXP Block -->
+          <div class="loyalty-hero">
+            <div class="hero-level-row">
+              <div class="hero-level-icon" id="hero-icon">🔥</div>
+              <div class="hero-level-info">
+                <div class="hero-level-num" id="hero-lv-label">LEVEL 5</div>
+                <div class="hero-level-name" id="hero-lv-name">Blazer</div>
+                <div class="hero-level-since">Reached on March 12, 2026</div>
+              </div>
+            </div>
+
+            <div class="exp-bar-wrap">
+              <div class="exp-bar-labels">
+                <span class="exp-current" id="exp-current-label">2,380 EXP</span>
+                <span class="exp-next" id="exp-next-label">Next: 3,500 EXP (Lv. 6 Tidal)</span>
+              </div>
+              <div class="exp-bar-track">
+                <div class="exp-bar-fill" id="exp-bar" style="width: 0%">
+                  <div class="exp-shimmer"></div>
+                </div>
+              </div>
+              <div class="exp-bar-percent" id="exp-percent">
+                <strong>34%</strong> to Level 6 — 1,120 EXP to go
+              </div>
+            </div>
+
+            <div class="stat-pills">
+              <div class="stat-pill">
+                <div class="sp-icon">⚡</div>
+                <div>
+                  <div class="sp-val" id="stat-total-exp">2,380</div>
+                  <div class="sp-lbl">Total EXP Earned</div>
+                </div>
+              </div>
+              <div class="stat-pill">
+                <div class="sp-icon">🏆</div>
+                <div>
+                  <div class="sp-val" id="stat-level">5</div>
+                  <div class="sp-lbl">Current Level</div>
+                </div>
+              </div>
+              <div class="stat-pill">
+                <div class="sp-icon">🎁</div>
+                <div>
+                  <div class="sp-val">5</div>
+                  <div class="sp-lbl">Rewards Claimed</div>
+                </div>
+              </div>
+              <div class="stat-pill">
+                <div class="sp-icon">💰</div>
+                <div>
+                  <div class="sp-val">$238</div>
+                  <div class="sp-lbl">Total Spent</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- REWARDS -->
+          <div class="sec-title">🎁 Your Rewards</div>
+          <div class="rewards-grid">
+            <div class="reward-card claimed">
+              <div class="rc-badge claimed-b">Claimed</div>
+              <span class="rc-icon">🏷️</span>
+              <div class="rc-title">Welcome 5% OFF</div>
+              <div class="rc-sub">Lv.1 — Used Jan 2026</div>
+            </div>
+            <div class="reward-card claimed">
+              <div class="rc-badge claimed-b">Claimed</div>
+              <span class="rc-icon">🚚</span>
+              <div class="rc-title">Free Shipping</div>
+              <div class="rc-sub">Lv.2 — Used Feb 2026</div>
+            </div>
+            <div class="reward-card claimed">
+              <div class="rc-badge claimed-b">Claimed</div>
+              <span class="rc-icon">🎫</span>
+              <div class="rc-title">10% OFF Coupon</div>
+              <div class="rc-sub">Lv.3 — Used Feb 2026</div>
+            </div>
+            <div class="reward-card claimed">
+              <div class="rc-badge claimed-b">Claimed</div>
+              <span class="rc-icon">💳</span>
+              <div class="rc-title">$5 Store Credit</div>
+              <div class="rc-sub">Lv.4 — Used Mar 2026</div>
+            </div>
+            <div class="reward-card pending" id="reward-lv5">
+              <div class="rc-badge new-b">NEW!</div>
+              <span class="rc-icon">🔥</span>
+              <div class="rc-title">15% OFF + Free Item</div>
+              <div class="rc-sub">Lv.5 — Unlocked!</div>
+              <button class="rc-btn" onclick="copyCode()">Copy Code: BLAZE15_4F2A</button>
+            </div>
+            <div class="reward-card locked">
+              <div class="rc-badge locked-b">🔒 Lv.6</div>
+              <span class="rc-icon">🌊</span>
+              <div class="rc-title">$10 Store Credit</div>
+              <div class="rc-sub">Need 3,500 EXP</div>
+            </div>
+          </div>
+
+          <!-- LEVEL ROADMAP -->
+          <div class="level-roadmap">
+            <div class="sec-title" style="margin-bottom:20px;">🗺️ Level Roadmap</div>
+            <div class="level-list" id="level-roadmap">
+
+              <div class="level-row unlocked">
+                <div class="lr-num">Lv.1</div>
+                <div class="lr-icon" style="background:rgba(148,163,184,0.15);border:1px solid rgba(148,163,184,0.3);">🥚</div>
+                <div class="lr-info">
+                  <div class="lr-name">Hatchling</div>
+                  <div class="lr-exp">0 EXP — Starting level</div>
+                </div>
+                <div class="lr-reward active">5% OFF Coupon</div>
+                <div class="lr-status">✅</div>
+              </div>
+
+              <div class="level-row unlocked">
+                <div class="lr-num">Lv.2</div>
+                <div class="lr-icon" style="background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);">🌿</div>
+                <div class="lr-info">
+                  <div class="lr-name">Sprout</div>
+                  <div class="lr-exp">200 EXP — ~$20 spent</div>
+                </div>
+                <div class="lr-reward active">Free Shipping</div>
+                <div class="lr-status">✅</div>
+              </div>
+
+              <div class="level-row unlocked">
+                <div class="lr-num">Lv.3</div>
+                <div class="lr-icon" style="background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);">💧</div>
+                <div class="lr-info">
+                  <div class="lr-name">Aqua</div>
+                  <div class="lr-exp">500 EXP — ~$50 spent</div>
+                </div>
+                <div class="lr-reward active">10% OFF</div>
+                <div class="lr-status">✅</div>
+              </div>
+
+              <div class="level-row unlocked">
+                <div class="lr-num">Lv.4</div>
+                <div class="lr-icon" style="background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);">⚡</div>
+                <div class="lr-info">
+                  <div class="lr-name">Bolt</div>
+                  <div class="lr-exp">1,000 EXP — ~$100 spent</div>
+                </div>
+                <div class="lr-reward active">$5 Store Credit</div>
+                <div class="lr-status">✅</div>
+              </div>
+
+              <div class="level-row current" id="current-level-row">
+                <div class="lr-num">Lv.5</div>
+                <div class="lr-icon" style="background:rgba(249,115,22,0.2);border:1px solid rgba(249,115,22,0.4);">🔥</div>
+                <div class="lr-info">
+                  <div class="lr-name">Blazer</div>
+                  <div class="lr-exp">2,000 EXP — ~$200 spent</div>
+                </div>
+                <div class="lr-reward active">15% OFF + Free Product</div>
+                <div class="lr-status">⭐</div>
+                <div class="current-marker"></div>
+              </div>
+
+              <div class="level-row locked">
+                <div class="lr-num">Lv.6</div>
+                <div class="lr-icon" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);">🌊</div>
+                <div class="lr-info">
+                  <div class="lr-name">Tidal</div>
+                  <div class="lr-exp">3,500 EXP — ~$350 spent</div>
+                </div>
+                <div class="lr-reward">$10 Store Credit</div>
+                <div class="lr-status">🔒</div>
+              </div>
+
+              <div class="level-row locked">
+                <div class="lr-num">Lv.7</div>
+                <div class="lr-icon" style="background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);">🌀</div>
+                <div class="lr-info">
+                  <div class="lr-name">Cyclone</div>
+                  <div class="lr-exp">5,500 EXP — ~$550 spent</div>
+                </div>
+                <div class="lr-reward">20% OFF</div>
+                <div class="lr-status">🔒</div>
+              </div>
+
+              <div class="level-row locked">
+                <div class="lr-num">Lv.8</div>
+                <div class="lr-icon" style="background:rgba(236,72,153,0.1);border:1px solid rgba(236,72,153,0.2);">🌸</div>
+                <div class="lr-info">
+                  <div class="lr-name">Blossom</div>
+                  <div class="lr-exp">8,000 EXP — ~$800 spent</div>
+                </div>
+                <div class="lr-reward">$20 Credit + Free Item</div>
+                <div class="lr-status">🔒</div>
+              </div>
+
+              <div class="level-row locked">
+                <div class="lr-num">Lv.9</div>
+                <div class="lr-icon" style="background:rgba(232,212,77,0.1);border:1px solid rgba(232,212,77,0.2);">✨</div>
+                <div class="lr-info">
+                  <div class="lr-name">Radiant</div>
+                  <div class="lr-exp">12,000 EXP — ~$1,200 spent</div>
+                </div>
+                <div class="lr-reward">25% OFF + VIP Badge</div>
+                <div class="lr-status">🔒</div>
+              </div>
+
+              <div class="level-row locked">
+                <div class="lr-num">Lv.10</div>
+                <div class="lr-icon" style="background:rgba(245,216,75,0.15);border:1px solid rgba(245,216,75,0.3);">👑</div>
+                <div class="lr-info">
+                  <div class="lr-name">Champion</div>
+                  <div class="lr-exp">18,000 EXP — ~$1,800 spent</div>
+                </div>
+                <div class="lr-reward">30% Lifetime + Exclusive</div>
+                <div class="lr-status">🔒</div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- RECENT ACTIVITY -->
+          <div class="activity-feed">
+            <div class="sec-title" style="margin-bottom:16px;">🕐 Recent EXP Activity</div>
+            <div class="activity-list" id="activity-list">
+
+              <div class="activity-item">
+                <div class="ai-icon purchase">🛒</div>
+                <div class="ai-info">
+                  <div class="ai-label">Order #10045 — Running Shoes (Blue)</div>
+                  <div class="ai-date">Apr 16, 2026 · $89 purchase</div>
+                </div>
+                <div class="ai-exp">+890 EXP</div>
+              </div>
+
+              <div class="activity-item">
+                <div class="ai-icon levelup">⭐</div>
+                <div class="ai-info">
+                  <div class="ai-label">Level Up! Reached Lv.5 — Blazer</div>
+                  <div class="ai-date">Mar 12, 2026</div>
+                </div>
+                <div class="ai-exp" style="color:var(--gold);">🏆</div>
+              </div>
+
+              <div class="activity-item">
+                <div class="ai-icon purchase">🛒</div>
+                <div class="ai-info">
+                  <div class="ai-label">Order #10038 — Protein Powder</div>
+                  <div class="ai-date">Mar 12, 2026 · $55 purchase</div>
+                </div>
+                <div class="ai-exp">+550 EXP</div>
+              </div>
+
+              <div class="activity-item">
+                <div class="ai-icon reward">🎁</div>
+                <div class="ai-info">
+                  <div class="ai-label">Reward Claimed — 15% OFF Coupon</div>
+                  <div class="ai-date">Mar 12, 2026 · BLAZE15_4F2A</div>
+                </div>
+                <div class="ai-exp" style="color:var(--green);">✓ Claimed</div>
+              </div>
+
+              <div class="activity-item">
+                <div class="ai-icon purchase">🛒</div>
+                <div class="ai-info">
+                  <div class="ai-label">Order #10029 — Yoga Mat + Bottle</div>
+                  <div class="ai-date">Feb 28, 2026 · $94 purchase</div>
+                </div>
+                <div class="ai-exp">+940 EXP</div>
+              </div>
+
+            </div>
+          </div>
+
+        </div><!-- / screen-dashboard -->
+
+
+        <!-- ─────────────────────────────────────────
+             SCREEN 2: LEVEL-UP MODAL
+        ───────────────────────────────────────── -->
+        <div class="screen" id="screen-levelup">
+          <div class="modal-overlay" id="modal-overlay">
+
+            <!-- confetti dots (generated by JS) -->
+
+            <div class="level-up-modal">
+              <div class="modal-eyebrow">🎉 Congratulations!</div>
+              <div class="modal-stars">
+                <span>⭐</span><span>⭐</span><span>⭐</span>
+              </div>
+              <div class="modal-level-icon" id="modal-lv-icon">🌊</div>
+              <div class="modal-level-label">You reached</div>
+              <div class="modal-level-name" id="modal-lv-name">Level 6 — Tidal</div>
+              <div class="modal-level-sub" id="modal-lv-sub">3,500 EXP milestone unlocked! Keep going!</div>
+              <div class="modal-divider"></div>
+              <div class="modal-reward-box">
+                <div class="modal-reward-label">🎁 Your reward has been unlocked</div>
+                <div class="modal-reward-value" id="modal-reward-val">$10 Store Credit</div>
+                <div style="font-size:0.8rem;color:var(--muted);margin-top:6px;">Automatically added to your account balance</div>
+              </div>
+              <button class="modal-btn" onclick="showScreen('dashboard')">🚀 View My Dashboard</button>
+              <button class="modal-btn-ghost" onclick="showScreen('dashboard')">Continue Shopping</button>
+            </div>
+          </div>
+        </div><!-- / screen-levelup -->
+
+
+        <!-- ─────────────────────────────────────────
+             SCREEN 3: TOAST NOTIFICATIONS
+        ───────────────────────────────────────── -->
+        <div class="screen" id="screen-notifications">
+
+          <!-- Order confirmation with EXP earned -->
+          <div class="order-success">
+            <div class="os-icon">✅</div>
+            <div class="os-info">
+              <div class="os-title">Order #10046 Completed!</div>
+              <div class="os-sub">Thank you for your purchase. EXP has been awarded.</div>
+            </div>
+            <div class="os-exp">
+              <div class="os-exp-val">+650 EXP</div>
+              <div class="os-exp-lbl">Added to your account</div>
+            </div>
+          </div>
+
+          <!-- A blurred "page" with floating toast notifications -->
+          <div class="notif-demo">
+            <div class="notif-bg">
+              <!-- Fake page content -->
+              <div style="height:20px;background:var(--surface3);border-radius:4px;margin-bottom:12px;width:60%;"></div>
+              <div style="height:12px;background:var(--surface3);border-radius:4px;margin-bottom:8px;width:90%;"></div>
+              <div style="height:12px;background:var(--surface3);border-radius:4px;margin-bottom:8px;width:80%;"></div>
+              <div style="height:12px;background:var(--surface3);border-radius:4px;margin-bottom:24px;width:70%;"></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+                <div style="height:120px;background:var(--surface3);border-radius:8px;"></div>
+                <div style="height:120px;background:var(--surface3);border-radius:8px;"></div>
+                <div style="height:120px;background:var(--surface3);border-radius:8px;"></div>
+              </div>
+            </div>
+
+            <div class="notif-overlay">
+              <!-- Toast 1: EXP earned -->
+              <div class="toast">
+                <div class="toast-icon exp">⚡</div>
+                <div class="toast-info">
+                  <div class="toast-title">EXP Earned!</div>
+                  <div class="toast-sub">Order #10046 completed</div>
+                </div>
+                <div class="toast-exp">+650</div>
+                <div class="toast-close">✕</div>
+              </div>
+
+              <!-- Toast 2: Progress update -->
+              <div class="toast">
+                <div class="toast-icon exp">📊</div>
+                <div class="toast-info">
+                  <div class="toast-title">Progress Update</div>
+                  <div class="toast-sub">470 EXP to reach Lv.6 Tidal</div>
+                </div>
+                <div class="toast-exp level">68% ▸ Lv.6</div>
+                <div class="toast-close">✕</div>
+              </div>
+
+              <!-- Toast 3: Almost there -->
+              <div class="toast" style="border-color:rgba(245,216,75,0.3);">
+                <div class="toast-icon level">🔥</div>
+                <div class="toast-info">
+                  <div class="toast-title">Almost Level 6!</div>
+                  <div class="toast-sub">One more purchase away from Tidal rank</div>
+                </div>
+                <div class="toast-exp level" style="color:var(--gold);">Soon™</div>
+                <div class="toast-close">✕</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EXP bar mini preview (in-page widget) -->
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:20px;">
+            <div class="sec-title">Mini EXP Widget (embeddable anywhere)</div>
+            <div style="display:flex;align-items:center;gap:16px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;">
+              <div style="font-size:1.8rem;">🔥</div>
+              <div style="flex:1;">
+                <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:6px;">
+                  <strong style="color:var(--gold);">Lv.5 Blazer</strong>
+                  <span style="color:var(--muted);">3,030 / 3,500 EXP</span>
+                </div>
+                <div class="exp-bar-track" style="height:10px;">
+                  <div class="exp-bar-fill" style="width:68%;">
+                    <div class="exp-shimmer"></div>
+                  </div>
+                </div>
+              </div>
+              <div style="font-size:0.75rem;color:var(--muted);text-align:right;white-space:nowrap;">470 to<br><strong style="color:var(--text);">Lv.6</strong></div>
+            </div>
+            <div style="font-size:0.75rem;color:var(--muted);margin-top:10px;">💡 This widget can be added to the shop header, product pages, or checkout — via shortcode <code style="color:var(--cyan);">[gls_exp_bar]</code></div>
+          </div>
+
+        </div><!-- / screen-notifications -->
+
+      </main>
+    </div>
+
+    <!-- site footer -->
+    <div class="site-footer">
+      <span>© 2026 PokeShop</span>
+      <span>Powered by WooCommerce + GamiPress + Custom Theme</span>
+      <span>Loyalty System v1.0</span>
+    </div>
+
+  </div><!-- / browser-chrome -->
+</div><!-- / page -->
+
+
+<script>
+// ─── LEVEL DATA ───
+const LEVELS = [
+  { lv:1,  name:'Hatchling', icon:'🥚', exp:0,     next:200,   reward:'5% OFF Coupon',         modalReward:'Welcome 5% OFF coupon applied', color:'#94a3b8' },
+  { lv:2,  name:'Sprout',    icon:'🌿', exp:200,   next:500,   reward:'Free Shipping',          modalReward:'Free Shipping coupon granted',   color:'#22c55e' },
+  { lv:3,  name:'Aqua',      icon:'💧', exp:500,   next:1000,  reward:'10% OFF Coupon',         modalReward:'AQUA10 coupon added to account', color:'#3b82f6' },
+  { lv:4,  name:'Bolt',      icon:'⚡', exp:1000,  next:2000,  reward:'$5 Store Credit',        modalReward:'$5.00 added to your balance',    color:'#f59e0b' },
+  { lv:5,  name:'Blazer',    icon:'🔥', exp:2000,  next:3500,  reward:'15% OFF + Free Product', modalReward:'BLAZE15 coupon unlocked',        color:'#f97316' },
+  { lv:6,  name:'Tidal',     icon:'🌊', exp:3500,  next:5500,  reward:'$10 Store Credit',       modalReward:'$10.00 added to your balance',   color:'#ef4444' },
+  { lv:7,  name:'Cyclone',   icon:'🌀', exp:5500,  next:8000,  reward:'20% OFF Coupon',         modalReward:'CYCLONE20 coupon unlocked',      color:'#8b5cf6' },
+  { lv:8,  name:'Blossom',   icon:'🌸', exp:8000,  next:12000, reward:'$20 Credit + Free Item', modalReward:'$20.00 + free product incoming', color:'#ec4899' },
+  { lv:9,  name:'Radiant',   icon:'✨', exp:12000, next:18000, reward:'25% OFF + VIP Badge',    modalReward:'RADIANT25 + VIP badge granted',  color:'#e8d44d' },
+  { lv:10, name:'Champion',  icon:'👑', exp:18000, next:99999, reward:'30% Lifetime + Exclusive',modalReward:'You are a Champion! 30% for life',color:'#f5d84b'},
+];
+
+let currentLevelIndex = 4; // start at Lv.5
+let currentExp = 2380;
+
+// ─── INIT ───
+window.addEventListener('DOMContentLoaded', () => {
+  renderDashboard();
+  spawnConfetti();
+  setTimeout(() => animateExpBar(), 300);
+});
+
+function renderDashboard() {
+  const lvl = LEVELS[currentLevelIndex];
+  const nextLvl = LEVELS[currentLevelIndex + 1] || lvl;
+
+  // Hero
+  document.getElementById('hero-icon').textContent = lvl.icon;
+  document.getElementById('hero-lv-label').textContent = 'LEVEL ' + lvl.lv;
+  document.getElementById('hero-lv-name').textContent = lvl.name;
+
+  // Stats
+  document.getElementById('stat-total-exp').textContent = currentExp.toLocaleString();
+  document.getElementById('stat-level').textContent = lvl.lv;
+  document.getElementById('exp-current-label').textContent = currentExp.toLocaleString() + ' EXP';
+  document.getElementById('exp-next-label').textContent = 'Next: ' + nextLvl.exp.toLocaleString() + ' EXP (Lv.' + nextLvl.lv + ' ' + nextLvl.name + ')';
+
+  // Sidebar badge
+  document.getElementById('sidebar-badge').textContent = '⚡ Lv.' + lvl.lv + ' — ' + lvl.name;
+
+  // Level roadmap: update current row highlight
+  updateRoadmapHighlight();
+}
+
+function animateExpBar() {
+  const lvl = LEVELS[currentLevelIndex];
+  const nextLvl = LEVELS[currentLevelIndex + 1] || lvl;
+  const rangeMin = lvl.exp;
+  const rangeMax = nextLvl.exp;
+  const pct = Math.min(100, Math.max(0, ((currentExp - rangeMin) / (rangeMax - rangeMin)) * 100));
+  const toGo = Math.max(0, rangeMax - currentExp);
+
+  document.getElementById('exp-bar').style.width = pct.toFixed(1) + '%';
+  document.getElementById('exp-percent').innerHTML = '<strong>' + pct.toFixed(0) + '%</strong> to Level ' + nextLvl.lv + ' — ' + toGo.toLocaleString() + ' EXP to go';
+}
+
+function updateRoadmapHighlight() {
+  const rows = document.querySelectorAll('#level-roadmap .level-row');
+  rows.forEach((row, i) => {
+    row.classList.remove('unlocked', 'current', 'locked');
+    const marker = row.querySelector('.current-marker');
+    if (marker) marker.remove();
+
+    if (i < currentLevelIndex) {
+      row.classList.add('unlocked');
+    } else if (i === currentLevelIndex) {
+      row.classList.add('current');
+      const m = document.createElement('div');
+      m.className = 'current-marker';
+      row.appendChild(m);
+    } else {
+      row.classList.add('locked');
+    }
+  });
+}
+
+// ─── SCREEN SWITCHER ───
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.demo-btn').forEach(b => b.classList.remove('active'));
+
+  document.getElementById('screen-' + name).classList.add('active');
+  const btnMap = { dashboard: 0, levelup: 1, notifications: 2 };
+  document.querySelectorAll('.demo-btn')[btnMap[name]]?.classList.add('active');
+
+  if (name === 'levelup') {
+    updateModal();
+    spawnConfetti();
+  }
+}
+
+function updateModal() {
+  const nextLvl = LEVELS[currentLevelIndex + 1] || LEVELS[currentLevelIndex];
+  document.getElementById('modal-lv-icon').textContent = nextLvl.icon;
+  document.getElementById('modal-lv-name').textContent = 'Level ' + nextLvl.lv + ' — ' + nextLvl.name;
+  document.getElementById('modal-lv-sub').textContent = nextLvl.exp.toLocaleString() + ' EXP milestone unlocked! Keep going!';
+  document.getElementById('modal-reward-val').textContent = nextLvl.reward;
+}
+
+// ─── SIMULATE EXP GAIN ───
+function simulateExpGain() {
+  const gain = Math.floor(Math.random() * 400) + 200;
+  currentExp += gain;
+
+  // Check level up
+  const newLevelIndex = getCorrectLevelIndex(currentExp);
+  const didLevelUp = newLevelIndex > currentLevelIndex;
+  currentLevelIndex = newLevelIndex;
+
+  renderDashboard();
+  animateExpBar();
+  addActivityEntry(gain);
+
+  if (didLevelUp) {
+    setTimeout(() => showScreen('levelup'), 800);
+  } else {
+    showScreen('dashboard');
+    flashExpBar();
+  }
+}
+
+function getCorrectLevelIndex(exp) {
+  let idx = 0;
+  for (let i = 0; i < LEVELS.length; i++) {
+    if (exp >= LEVELS[i].exp) idx = i;
+  }
+  return idx;
+}
+
+function addActivityEntry(gain) {
+  const list = document.getElementById('activity-list');
+  const item = document.createElement('div');
+  item.className = 'activity-item';
+  item.style.animation = 'slide-in 0.4s cubic-bezier(0.34,1.56,0.64,1)';
+  item.innerHTML = `
+    <div class="ai-icon purchase">🛒</div>
+    <div class="ai-info">
+      <div class="ai-label">Simulated Purchase — Demo Product</div>
+      <div class="ai-date">Apr 18, 2026 · $${(gain/10).toFixed(0)} purchase</div>
+    </div>
+    <div class="ai-exp">+${gain.toLocaleString()} EXP</div>
+  `;
+  list.prepend(item);
+}
+
+function flashExpBar() {
+  const bar = document.getElementById('exp-bar');
+  bar.style.boxShadow = '0 0 30px rgba(34,211,238,0.9)';
+  setTimeout(() => { bar.style.boxShadow = '0 0 12px rgba(34,211,238,0.5)'; }, 600);
+}
+
+// ─── CYCLE LEVEL (demo) ───
+function cycleLevel() {
+  currentLevelIndex = (currentLevelIndex + 1) % LEVELS.length;
+  const lvl = LEVELS[currentLevelIndex];
+  currentExp = lvl.exp + Math.floor(Math.random() * (LEVELS[Math.min(currentLevelIndex+1, 9)].exp - lvl.exp) * 0.6);
+  renderDashboard();
+  animateExpBar();
+  showScreen('dashboard');
+}
+
+// ─── COPY CODE ───
+function copyCode() {
+  navigator.clipboard?.writeText('BLAZE15_4F2A').catch(()=>{});
+  const btn = document.querySelector('.rc-btn');
+  btn.textContent = '✓ Copied!';
+  btn.style.color = 'var(--green)';
+  btn.style.borderColor = 'rgba(74,222,128,0.4)';
+  setTimeout(() => {
+    btn.textContent = 'Copy Code: BLAZE15_4F2A';
+    btn.style.color = '';
+    btn.style.borderColor = '';
+  }, 2000);
+}
+
+// ─── CONFETTI ───
+function spawnConfetti() {
+  const overlay = document.getElementById('modal-overlay');
+  if (!overlay) return;
+  overlay.querySelectorAll('.confetti-dot').forEach(d => d.remove());
+  const colors = ['#f5d84b','#60a5fa','#4ade80','#f472b6','#c084fc','#fb923c','#22d3ee'];
+  for (let i = 0; i < 40; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'confetti-dot';
+    dot.style.cssText = `
+      left: ${Math.random()*100}%;
+      top: ${Math.random()*-10}%;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      width: ${4+Math.random()*8}px;
+      height: ${4+Math.random()*8}px;
+      border-radius: ${Math.random()>0.5?'50%':'2px'};
+      animation-duration: ${1.5+Math.random()*3}s;
+      animation-delay: ${Math.random()*2}s;
+    `;
+    overlay.appendChild(dot);
+  }
+}
+</script>
+</body>
+</html>

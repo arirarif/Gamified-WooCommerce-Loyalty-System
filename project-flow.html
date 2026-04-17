@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gamified Loyalty System — Project Flow Plan</title>
+  <style>
+    :root {
+      --bg: #0d0d1a;
+      --surface: #13132a;
+      --surface2: #1a1a38;
+      --accent: #e8d44d;
+      --accent2: #4fc3f7;
+      --green: #6ee7b7;
+      --red: #f87171;
+      --purple: #a78bfa;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --border: rgba(232,212,77,0.15);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── Typography ── */
+    h1 { font-size: 2.8rem; font-weight: 800; color: var(--accent); }
+    h2 { font-size: 1.6rem; font-weight: 700; color: var(--accent2); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+    h3 { font-size: 1.1rem; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+    p  { color: var(--text); font-size: 0.95rem; }
+
+    /* ── Layout ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #0d0d1a 0%, #1a1a38 100%);
+      padding: 80px 24px 64px;
+      text-align: center;
+      border-bottom: 2px solid var(--accent);
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(232,212,77,0.08) 0%, transparent 70%);
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(232,212,77,0.1);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    header p { font-size: 1.1rem; color: var(--muted); max-width: 600px; margin: 16px auto 0; }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+
+    /* ── Flow Diagram ── */
+    .flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      position: relative;
+    }
+    .flow-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 23px;
+      top: 52px;
+      width: 2px;
+      height: calc(100% - 12px);
+      background: linear-gradient(to bottom, var(--accent2), transparent);
+    }
+    .flow-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 2px solid var(--accent2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .flow-body {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      flex: 1;
+      margin-bottom: 24px;
+    }
+    .flow-body p { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
+    .flow-body .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+      border: 1px solid;
+    }
+    .tag-yellow { color: var(--accent); border-color: rgba(232,212,77,0.4); background: rgba(232,212,77,0.08); }
+    .tag-blue   { color: var(--accent2); border-color: rgba(79,195,247,0.4); background: rgba(79,195,247,0.08); }
+    .tag-green  { color: var(--green); border-color: rgba(110,231,183,0.4); background: rgba(110,231,183,0.08); }
+    .tag-purple { color: var(--purple); border-color: rgba(167,139,250,0.4); background: rgba(167,139,250,0.08); }
+    .tag-red    { color: var(--red); border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.08); }
+
+    /* ── Level Table ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    thead th {
+      background: var(--surface2);
+      color: var(--accent);
+      text-align: left;
+      padding: 14px 18px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 150ms;
+    }
+    tbody tr:hover { background: var(--surface2); }
+    tbody td { padding: 14px 18px; color: var(--text); }
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+    .level-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+    }
+
+    /* ── Code Block ── */
+    .code-block {
+      background: #0a0a18;
+      border: 1px solid rgba(79,195,247,0.2);
+      border-radius: var(--radius);
+      padding: 24px;
+      overflow-x: auto;
+      font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+      font-size: 0.82rem;
+      line-height: 1.8;
+    }
+    .code-block .comment { color: #4b5563; }
+    .code-block .fn { color: #c084fc; }
+    .code-block .str { color: #86efac; }
+    .code-block .num { color: var(--accent); }
+    .code-block .key { color: var(--accent2); }
+    .code-block .hook { color: #f472b6; }
+
+    /* ── Plugin Cards ── */
+    .plugin-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .plugin-icon {
+      width: 56px; height: 56px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; flex-shrink: 0;
+    }
+    .plugin-icon.gamipress { background: linear-gradient(135deg, #f59e0b22, #f59e0b44); border: 1px solid rgba(245,158,11,0.3); }
+    .plugin-icon.mycred    { background: linear-gradient(135deg, #8b5cf622, #8b5cf644); border: 1px solid rgba(139,92,246,0.3); }
+    .plugin-icon.woo       { background: linear-gradient(135deg, #7c3aed22, #7c3aed44); border: 1px solid rgba(124,58,237,0.3); }
+    .plugin-card .pros { margin-top: 12px; }
+    .pros li, .cons li { font-size: 0.84rem; color: var(--muted); list-style: none; padding: 2px 0; }
+    .pros li::before { content: '✓ '; color: var(--green); }
+    .cons li::before { content: '✗ '; color: var(--red); }
+
+    /* ── Architecture boxes ── */
+    .arch-row {
+      display: flex; align-items: stretch; gap: 0;
+      flex-wrap: wrap;
+    }
+    .arch-box {
+      flex: 1; min-width: 140px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 20px 16px;
+      text-align: center;
+      position: relative;
+    }
+    .arch-box:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+    .arch-box:last-child  { border-radius: 0 var(--radius) var(--radius) 0; }
+    .arch-box .arch-icon { font-size: 2rem; display: block; margin-bottom: 8px; }
+    .arch-box h4 { font-size: 0.88rem; font-weight: 700; color: var(--accent); }
+    .arch-box p  { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+    .arch-arrow {
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 4px; color: var(--accent2); font-size: 1.2rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .arch-arrow::after { content: '→'; }
+
+    /* ── Hook line ── */
+    .hook-list { display: flex; flex-direction: column; gap: 12px; }
+    .hook-item {
+      display: flex; gap: 16px; align-items: center;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px 18px;
+    }
+    .hook-item .hook-name {
+      font-family: monospace; font-size: 0.85rem;
+      color: #f472b6; flex: 1;
+    }
+    .hook-item .hook-desc { font-size: 0.83rem; color: var(--muted); flex: 2; }
+    .hook-item .hook-phase {
+      font-size: 0.75rem; font-weight: 700; padding: 3px 10px;
+      border-radius: 100px; background: rgba(232,212,77,0.1);
+      border: 1px solid rgba(232,212,77,0.3); color: var(--accent);
+    }
+
+    /* ── Timeline ── */
+    .timeline { display: flex; flex-direction: column; gap: 16px; }
+    .tl-item {
+      display: flex; gap: 20px; align-items: flex-start;
+    }
+    .tl-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--surface2); border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 800; color: var(--accent);
+      flex-shrink: 0;
+    }
+    .tl-body { flex: 1; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; }
+    .tl-body .tl-title { font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .tl-body .tl-tasks { font-size: 0.83rem; color: var(--muted); }
+    .tl-body .tl-days {
+      float: right; font-size: 0.78rem; font-weight: 700;
+      color: var(--green); background: rgba(110,231,183,0.1);
+      border: 1px solid rgba(110,231,183,0.3);
+      padding: 2px 10px; border-radius: 100px;
+    }
+
+    /* ── Scope card ── */
+    .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .scope-col h3 { margin-bottom: 14px; }
+    .scope-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .scope-item:last-child { border-bottom: none; }
+    .scope-item .si-icon { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+    .scope-item .si-text { color: var(--muted); }
+    .scope-item .si-text strong { color: var(--text); display: block; }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 1.8rem; }
+      .scope-grid { grid-template-columns: 1fr; }
+      .arch-row { flex-direction: column; }
+      .arch-box:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+      .arch-box:last-child  { border-radius: 0 0 var(--radius) var(--radius); }
+      .arch-arrow::after { content: '↓'; }
+      .hook-item { flex-direction: column; gap: 8px; }
+    }
+
+    /* ─── CROSS-NAV ─── */
+    .cross-nav {
+      position: fixed;
+      top: 16px; right: 20px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cross-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(245,216,75,0.35);
+      background: rgba(13,13,26,0.9);
+      color: var(--gold);
+      backdrop-filter: blur(8px);
+      transition: all 150ms;
+      white-space: nowrap;
+    }
+    .cross-nav a:hover {
+      background: rgba(245,216,75,0.12);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(245,216,75,0.2);
+    }
+  </style>
+</head>
+<body>
+
+<!-- CROSS-NAV -->
+<div class="cross-nav">
+  <a href="index.html">🎮 UI Mockup →</a>
+</div>
+
+<!-- ══════════════════════════════ HEADER ══════════════════════════════ -->
+<header>
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="badge">Project Flow Plan</div>
+    <h1>Gamified Loyalty System</h1>
+    <p>WooCommerce EXP & Level Progression — Pokémon-Style Design<br>Full technical implementation plan & architecture</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px;">
+      <span class="tag tag-yellow">WordPress + WooCommerce</span>
+      <span class="tag tag-blue">GamiPress / myCred</span>
+      <span class="tag tag-green">Custom PHP + JS</span>
+      <span class="tag tag-purple">Pokémon-Style UI</span>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════ SYSTEM OVERVIEW ══════════════════════════════ -->
+<section id="overview">
+  <div class="container">
+    <h2>🗺️ System Overview</h2>
+    <p style="color:var(--muted);max-width:680px;margin-bottom:36px;">Customer buys something → earns EXP → levels up → unlocks rewards. Simple concept, careful execution. Here's the complete picture before we touch a single plugin.</p>
+
+    <!-- Architecture strip -->
+    <div class="arch-row" style="margin-bottom:40px;">
+      <div class="arch-box">
+        <span class="arch-icon">🛒</span>
+        <h4>WooCommerce</h4>
+        <p>Order placed &amp; paid</p>
+      </div>
+      <div class="arch-arrow"></div>
+      <div class="arch-box">
+        <span class="arch-icon">⚡</span>
+        <h4>EXP Engine</h4>
+        <p>GamiPress or myCred calculates points</p>
+      </div>
+      <div class="arch-arrow"></div>
+      <div class="arch-box">
+        <span class="arch-icon">📊</span>
+        <h4>Level Logic</h4>
+        <p>Custom PHP checks thresholds</p>
+      </div>
+      <div class="arch-arrow"></div>
+      <div class="arch-box">
+        <span class="arch-icon">🎁</span>
+        <h4>Reward Engine</h4>
+        <p>Auto-issue coupon / product / credit</p>
+      </div>
+      <div class="arch-arrow"></div>
+      <div class="arch-box">
+        <span class="arch-icon">👤</span>
+        <h4>My Account UI</h4>
+        <p>EXP bar + level badge displayed</p>
+      </div>
+    </div>
+
+    <!-- 3 core pillars -->
+    <div class="card-grid">
+      <div class="card">
+        <h3>⚡ EXP Tracking</h3>
+        <p style="color:var(--muted);">Every completed WooCommerce order fires a hook. We listen to <code style="color:var(--accent2);">woocommerce_order_status_completed</code> and award points proportional to order total. $1 = configurable EXP multiplier.</p>
+        <div class="tags" style="margin-top:14px;">
+          <span class="tag tag-blue">Order hook</span>
+          <span class="tag tag-yellow">User meta storage</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🏆 Level System</h3>
+        <p style="color:var(--muted);">10 levels with exponential EXP thresholds (Pokémon-like progression curve). Level data stored in user meta. Custom PHP function recalculates level every time EXP changes.</p>
+        <div class="tags" style="margin-top:14px;">
+          <span class="tag tag-purple">Exponential curve</span>
+          <span class="tag tag-green">Auto-recalculate</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🎁 Reward Automation</h3>
+        <p style="color:var(--muted);">On level-up event, automatically issue: WooCommerce coupons, store credits, or free products. Each level has a pre-configured reward. Customers get a notification on their dashboard.</p>
+        <div class="tags" style="margin-top:14px;">
+          <span class="tag tag-yellow">Auto coupons</span>
+          <span class="tag tag-red">Free products</span>
+          <span class="tag tag-blue">Store credits</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ PLUGIN CHOICE ══════════════════════════════ -->
+<section id="plugins">
+  <div class="container">
+    <h2>🔌 Plugin Decision</h2>
+    <p style="color:var(--muted);margin-bottom:28px;">Two main options. We recommend <strong style="color:var(--accent);">GamiPress</strong> for this project — better WooCommerce integration and more control over point types and rank systems.</p>
+
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <!-- GamiPress -->
+      <div class="plugin-card">
+        <div class="plugin-icon gamipress">🏅</div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <h3 style="margin:0;">GamiPress</h3>
+            <span class="tag tag-green">✓ Recommended</span>
+            <span class="tag tag-yellow">Free + Paid Add-ons</span>
+          </div>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:8px;">Modular system with dedicated Points, Achievements, and Ranks. Has official WooCommerce integration add-on. Very clean shortcodes and template hooks.</p>
+          <div class="pros" style="display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:12px;">
+            <ul class="pros">
+              <li>Native rank/level system (maps to our levels)</li>
+              <li>WooCommerce add-on (award points on purchase)</li>
+              <li>Shortcodes for EXP bar + rank display</li>
+              <li>Automatic reward triggers built-in</li>
+            </ul>
+            <ul class="cons">
+              <li>WooCommerce add-on is paid (~$49)</li>
+              <li>Styling requires custom CSS override</li>
+            </ul>
+          </div>
+          <div class="tags" style="margin-top:14px;">
+            <span class="tag tag-blue">gamipress.com</span>
+            <span class="tag tag-yellow">GamiPress – WooCommerce add-on</span>
+            <span class="tag tag-purple">GamiPress – Leaderboards add-on</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- myCred -->
+      <div class="plugin-card">
+        <div class="plugin-icon mycred">💜</div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <h3 style="margin:0;">myCred</h3>
+            <span class="tag tag-blue">Alternative</span>
+            <span class="tag tag-yellow">Free core</span>
+          </div>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:8px;">More financial/store-credit oriented. Good if rewards are purely credit-based. Less clean rank system — needs manual PHP for levels.</p>
+          <div class="pros" style="display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:12px;">
+            <ul class="pros">
+              <li>Free WooCommerce integration</li>
+              <li>Great for store credit rewards</li>
+              <li>Built-in balance display widget</li>
+            </ul>
+            <ul class="cons">
+              <li>Rank/level system is weak — needs custom code</li>
+              <li>Harder to style the UI to Pokémon aesthetic</li>
+              <li>Less template hook documentation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ LEVEL THRESHOLDS ══════════════════════════════ -->
+<section id="levels">
+  <div class="container">
+    <h2>⭐ Level Thresholds & Rewards</h2>
+    <p style="color:var(--muted);margin-bottom:28px;">Exponential EXP curve — early levels feel fast (hook player), later levels require more commitment (retention). Each $1 spent = 10 EXP.</p>
+
+    <div style="overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border);">
+      <table>
+        <thead>
+          <tr>
+            <th>Level</th>
+            <th>Name / Title</th>
+            <th>EXP Required</th>
+            <th>Spend Equivalent</th>
+            <th>Reward on Unlock</th>
+            <th>Color Theme</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="level-badge"><div class="level-dot" style="background:#94a3b8;"></div>Lv. 1</div></td>
+            <td>🥚 Hatchling</td>
+            <td>0 EXP</td>
+            <td>$0</td>
+            <td>Welcome coupon 5% OFF</td>
+            <td style="color:#94a3b8;">Gray</td>
+          </tr>
+          <tr>
+            <td><div class="level-badge"><div class="level-dot" style="background:#22c55e;"></div>Lv. 2</div></td>
+            <td>🌿 Sprout</td>
+            <td>200 EXP</td>
+            <td>~$20 spent</td>
+            <td>Free shipping coupon</td>
+            <td style="color:#22c55e;">Green</td>
+          </tr>
+          <tr>
+            <td><div class="level-badge"><div class="level-dot" style="background:#3b82f6;"></div>Lv. 3</div></td>
+            <td>💧 Aqua</td>
+            <td>500 EXP</td>
+            <td>~$50 spent</td>
+            <td>10% OFF coupon</td>
+            <td style="color:#3b82f6;">Blue</td>
+          </tr>
+          <tr>
+            <td><div class="level-badge"><div class="level-dot" style="background:#f59e0b;"></div>Lv. 4</div></td>
+            <td>⚡ Bolt</td>
+            <td>1,000 EXP</td>
+            <td>~$100 spent</td>
+            <td>$5 store credit</td>
+            <td style="color:#f59e0b;">Yellow</td>
+          </tr>
+          <tr>
+            <td><div class="level-badge"><div class="level-dot" style="background:#f97316;"></div>Lv. 5</div></td>
+            <td>🔥 Blazer</td>
+            <td>2,000 EXP</td>
+            <td>~$200 spent</td>
+            <td>15% OFF + free product</td>
+            <td style="color:#f97316;">Orange</td>
+          </tr>
+          <tr>
+            <td><div class="level-badge"><div class="level-dot" style="background:#ef4444;"></div>Lv. 6</div></td>
+            <td>🌊 Tidal</td>
+            <td>3,500 EXP</td>
+            <td>~$350 spent</td>
+            <td>$10 store credit</td>
+            <td style="color:#ef4444;">Red</td>
+          </tr>
+          <tr>
+            <td><div class="level-badge"><div class="level-dot" style="background:#8b5cf6;"></div>Lv. 7</div></td>
+            <td>🌀 Cyclone</td>
+            <td>5,500 EXP</td>
+            <td>~$550 spent</td>
+            <td>20% OFF coupon</td>
+            <td style="color:#8b5cf6;">Purple</td>
+          </tr>
+          <tr>
+            <td><div class="level-badge"><div class="level-dot" style="background:#ec4899;"></div>Lv. 8</div></td>
+            <td>🌸 Blossom</td>
+            <td>8,000 EXP</td>
+            <td>~$800 spent</td>
+            <td>$20 store credit + free product</td>
+            <td style="color:#ec4899;">Pink</td>
+          </tr>
+          <tr>
+            <td><div class="level-badge"><div class="level-dot" style="background:#e8d44d;"></div>Lv. 9</div></td>
+            <td>✨ Radiant</td>
+            <td>12,000 EXP</td>
+            <td>~$1,200 spent</td>
+            <td>25% OFF + VIP badge</td>
+            <td style="color:#e8d44d;">Gold</td>
+          </tr>
+          <tr>
+            <td><div class="level-badge"><div class="level-dot" style="background:linear-gradient(135deg,#e8d44d,#f97316);width:14px;height:14px;border-radius:50%;"></div>Lv. 10</div></td>
+            <td>👑 Champion</td>
+            <td>18,000 EXP</td>
+            <td>~$1,800 spent</td>
+            <td>30% lifetime + exclusive product</td>
+            <td style="color:#e8d44d;">Rainbow / Gold</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:0.82rem;margin-top:12px;">* EXP multiplier ($1 = 10 EXP) and level thresholds are configurable inside GamiPress admin. Adjust based on actual store average order value.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ DATA FLOW ══════════════════════════════ -->
+<section id="dataflow">
+  <div class="container">
+    <h2>🔄 Data Flow (Step-by-Step)</h2>
+    <div class="flow">
+
+      <div class="flow-step">
+        <div class="flow-icon">🛒</div>
+        <div class="flow-body">
+          <h3>Step 1 — Customer Completes Purchase</h3>
+          <p>WooCommerce marks order as "Completed". This fires the <code style="color:var(--accent2);">woocommerce_order_status_completed</code> action hook with order ID and customer ID.</p>
+          <div class="tags">
+            <span class="tag tag-blue">woocommerce_order_status_completed</span>
+            <span class="tag tag-yellow">Trigger: order status change</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-icon">⚡</div>
+        <div class="flow-body">
+          <h3>Step 2 — EXP Calculation</h3>
+          <p>GamiPress WooCommerce add-on intercepts the hook. Order total is multiplied by the configured EXP rate (default: 10 EXP per $1). The points are stored in the GamiPress points log + wp_usermeta.</p>
+          <div class="tags">
+            <span class="tag tag-green">EXP = order_total × 10</span>
+            <span class="tag tag-blue">Stored: wp_usermeta (gamipress_{type}_points)</span>
+            <span class="tag tag-purple">Also logged in: gamipress_user_earnings</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-icon">📊</div>
+        <div class="flow-body">
+          <h3>Step 3 — Level Recalculation</h3>
+          <p>Custom PHP function hooked to <code style="color:var(--accent2);">gamipress_update_user_points</code> reads new total EXP and compares against the level threshold array. If threshold crossed → level-up event fired.</p>
+          <div class="tags">
+            <span class="tag tag-blue">gamipress_update_user_points</span>
+            <span class="tag tag-yellow">Function: gls_recalculate_level()</span>
+            <span class="tag tag-purple">Stored: user_meta (gls_current_level)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-icon">🎉</div>
+        <div class="flow-body">
+          <h3>Step 4 — Level-Up Event (if applicable)</h3>
+          <p>GamiPress "Rank" system detects the new rank. The rank has a configured "Award" rule. GamiPress automatically grants the reward defined for that level (coupon code generated via WooCommerce API, or store credit added).</p>
+          <div class="tags">
+            <span class="tag tag-green">Auto-fire: gamipress_rank_awarded</span>
+            <span class="tag tag-yellow">Auto-generate: WC coupon code</span>
+            <span class="tag tag-blue">Or: add myCred/GamiPress credits to balance</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-icon">📬</div>
+        <div class="flow-body">
+          <h3>Step 5 — Notification to Customer</h3>
+          <p>Custom WP notification stored in user meta (or WooCommerce "My Account" notices). On next My Account page load, a level-up celebration modal appears with the new level name and reward details.</p>
+          <div class="tags">
+            <span class="tag tag-purple">user_meta: gls_pending_levelup_notice</span>
+            <span class="tag tag-yellow">Modal: JS reads meta via wp_localize_script</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-icon">👤</div>
+        <div class="flow-body">
+          <h3>Step 6 — My Account Dashboard</h3>
+          <p>Custom WooCommerce "My Account" tab renders the EXP bar, current level badge, progress to next level, recent EXP history, and list of earned rewards — all pulled from GamiPress + user meta via custom template.</p>
+          <div class="tags">
+            <span class="tag tag-blue">woocommerce_account_menu_items filter</span>
+            <span class="tag tag-yellow">Custom template: account/loyalty.php</span>
+            <span class="tag tag-green">Shortcodes: [gamipress_points_bar], custom</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ WP HOOKS ══════════════════════════════ -->
+<section id="hooks">
+  <div class="container">
+    <h2>🪝 Key WordPress / WooCommerce Hooks</h2>
+    <div class="hook-list">
+      <div class="hook-item">
+        <div class="hook-name">woocommerce_order_status_completed</div>
+        <div class="hook-desc">Fires when order is marked complete — main EXP trigger point</div>
+        <div class="hook-phase">EXP Award</div>
+      </div>
+      <div class="hook-item">
+        <div class="hook-name">gamipress_update_user_points</div>
+        <div class="hook-desc">After GamiPress updates points — we recalculate level here</div>
+        <div class="hook-phase">Level Check</div>
+      </div>
+      <div class="hook-item">
+        <div class="hook-name">gamipress_rank_awarded</div>
+        <div class="hook-desc">GamiPress fires this when user reaches a new rank — trigger reward</div>
+        <div class="hook-phase">Reward</div>
+      </div>
+      <div class="hook-item">
+        <div class="hook-name">woocommerce_account_menu_items</div>
+        <div class="hook-desc">Filter to add "Loyalty" tab to My Account navigation</div>
+        <div class="hook-phase">UI / Account</div>
+      </div>
+      <div class="hook-item">
+        <div class="hook-name">woocommerce_account_loyalty_endpoint</div>
+        <div class="hook-desc">Custom endpoint to render the loyalty dashboard template</div>
+        <div class="hook-phase">UI / Account</div>
+      </div>
+      <div class="hook-item">
+        <div class="hook-name">wp_enqueue_scripts</div>
+        <div class="hook-desc">Enqueue custom CSS (EXP bar, level badge) + JS (animations, modal)</div>
+        <div class="hook-phase">UI / Assets</div>
+      </div>
+      <div class="hook-item">
+        <div class="hook-name">woocommerce_created_customer</div>
+        <div class="hook-desc">New account created — initialize user at Level 1, award welcome reward</div>
+        <div class="hook-phase">Init</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ CODE SNIPPETS ══════════════════════════════ -->
+<section id="code">
+  <div class="container">
+    <h2>🧩 Core Code Logic</h2>
+    <p style="color:var(--muted);margin-bottom:28px;">Skeleton code for the main functions. Goes in a custom plugin file: <code style="color:var(--accent2);">wp-content/plugins/gls-loyalty/gls-loyalty.php</code></p>
+
+    <h3 style="color:var(--accent2);margin-bottom:12px;">1. Level Threshold Array + Recalculation</h3>
+    <div class="code-block" style="margin-bottom:28px;">
+<span class="comment">// Level thresholds — EXP required to reach each level</span>
+<span class="fn">function</span> <span class="key">gls_get_levels</span>() {
+  <span class="fn">return</span> [
+    <span class="num">1</span>  => [<span class="str">'name'</span> => <span class="str">'Hatchling'</span>, <span class="str">'exp'</span> => <span class="num">0</span>,     <span class="str">'reward'</span> => <span class="str">'WELCOME5'</span>],
+    <span class="num">2</span>  => [<span class="str">'name'</span> => <span class="str">'Sprout'</span>,    <span class="str">'exp'</span> => <span class="num">200</span>,   <span class="str">'reward'</span> => <span class="str">'FREESHIP'</span>],
+    <span class="num">3</span>  => [<span class="str">'name'</span> => <span class="str">'Aqua'</span>,      <span class="str">'exp'</span> => <span class="num">500</span>,   <span class="str">'reward'</span> => <span class="str">'AQUA10'</span>],
+    <span class="num">4</span>  => [<span class="str">'name'</span> => <span class="str">'Bolt'</span>,      <span class="str">'exp'</span> => <span class="num">1000</span>,  <span class="str">'reward'</span> => <span class="str">'credit_5'</span>],
+    <span class="num">5</span>  => [<span class="str">'name'</span> => <span class="str">'Blazer'</span>,    <span class="str">'exp'</span> => <span class="num">2000</span>,  <span class="str">'reward'</span> => <span class="str">'BLAZE15'</span>],
+    <span class="comment">// ... levels 6–10</span>
+  ];
+}
+
+<span class="comment">// Run after every EXP update — check if user levelled up</span>
+<span class="fn">function</span> <span class="key">gls_recalculate_level</span>(<span class="key">$user_id</span>) {
+  <span class="key">$total_exp</span> = <span class="fn">gamipress_get_user_points</span>(<span class="key">$user_id</span>, <span class="str">'experience-points'</span>);
+  <span class="key">$levels</span>   = <span class="fn">gls_get_levels</span>();
+  <span class="key">$new_level</span> = <span class="num">1</span>;
+
+  <span class="fn">foreach</span> (<span class="key">$levels</span> <span class="fn">as</span> <span class="key">$lvl</span> => <span class="key">$data</span>) {
+    <span class="fn">if</span> (<span class="key">$total_exp</span> >= <span class="key">$data</span>[<span class="str">'exp'</span>]) <span class="key">$new_level</span> = <span class="key">$lvl</span>;
+  }
+
+  <span class="key">$old_level</span> = (int) <span class="fn">get_user_meta</span>(<span class="key">$user_id</span>, <span class="str">'gls_current_level'</span>, <span class="fn">true</span>);
+  <span class="fn">update_user_meta</span>(<span class="key">$user_id</span>, <span class="str">'gls_current_level'</span>, <span class="key">$new_level</span>);
+
+  <span class="fn">if</span> (<span class="key">$new_level</span> > <span class="key">$old_level</span>) {
+    <span class="fn">gls_award_level_reward</span>(<span class="key">$user_id</span>, <span class="key">$new_level</span>);
+    <span class="fn">update_user_meta</span>(<span class="key">$user_id</span>, <span class="str">'gls_pending_levelup'</span>, <span class="key">$new_level</span>);
+  }
+}
+<span class="fn">add_action</span>(<span class="str">'gamipress_update_user_points'</span>, <span class="key">'gls_recalculate_level'</span>);
+    </div>
+
+    <h3 style="color:var(--accent2);margin-bottom:12px;">2. Reward Issuance on Level-Up</h3>
+    <div class="code-block" style="margin-bottom:28px;">
+<span class="fn">function</span> <span class="key">gls_award_level_reward</span>(<span class="key">$user_id</span>, <span class="key">$level</span>) {
+  <span class="key">$levels</span> = <span class="fn">gls_get_levels</span>();
+  <span class="fn">if</span> (!isset(<span class="key">$levels</span>[<span class="key">$level</span>])) <span class="fn">return</span>;
+
+  <span class="key">$reward</span> = <span class="key">$levels</span>[<span class="key">$level</span>][<span class="str">'reward'</span>];
+
+  <span class="fn">if</span> (<span class="fn">str_starts_with</span>(<span class="key">$reward</span>, <span class="str">'credit_'</span>)) {
+    <span class="comment">// Add WooCommerce store credit</span>
+    <span class="key">$amount</span> = (float) <span class="fn">str_replace</span>(<span class="str">'credit_'</span>, <span class="str">''</span>, <span class="key">$reward</span>);
+    <span class="fn">gamipress_give_points_to_user</span>(<span class="key">$user_id</span>, <span class="key">$amount</span>, <span class="str">'store-credits'</span>);
+  } <span class="fn">else</span> {
+    <span class="comment">// Generate unique WooCommerce coupon for this user</span>
+    <span class="key">$coupon_code</span> = <span class="fn">strtoupper</span>(<span class="key">$reward</span>) . <span class="str">'_'</span> . <span class="fn">substr</span>(<span class="fn">md5</span>(<span class="key">$user_id</span> . <span class="key">$level</span>), <span class="num">0</span>, <span class="num">8</span>);
+    <span class="fn">gls_create_wc_coupon</span>(<span class="key">$coupon_code</span>, <span class="key">$level</span>, <span class="key">$user_id</span>);
+  }
+}
+
+<span class="fn">function</span> <span class="key">gls_create_wc_coupon</span>(<span class="key">$code</span>, <span class="key">$level</span>, <span class="key">$user_id</span>) {
+  <span class="key">$user</span>   = <span class="fn">get_userdata</span>(<span class="key">$user_id</span>);
+  <span class="key">$coupon</span> = <span class="fn">new</span> <span class="key">WC_Coupon</span>();
+  <span class="key">$coupon</span>-><span class="fn">set_code</span>(<span class="key">$code</span>);
+  <span class="key">$coupon</span>-><span class="fn">set_discount_type</span>(<span class="str">'percent'</span>);
+  <span class="key">$coupon</span>-><span class="fn">set_amount</span>(<span class="num">10</span>); <span class="comment">// customize per level</span>
+  <span class="key">$coupon</span>-><span class="fn">set_individual_use</span>(<span class="fn">true</span>);
+  <span class="key">$coupon</span>-><span class="fn">set_email_restrictions</span>([<span class="key">$user</span>->user_email]);
+  <span class="key">$coupon</span>-><span class="fn">set_usage_limit</span>(<span class="num">1</span>);
+  <span class="key">$coupon</span>-><span class="fn">save</span>();
+}
+    </div>
+
+    <h3 style="color:var(--accent2);margin-bottom:12px;">3. Add Loyalty Tab to My Account</h3>
+    <div class="code-block">
+<span class="comment">// Register endpoint</span>
+<span class="fn">add_action</span>(<span class="str">'init'</span>, <span class="fn">function</span>() {
+  <span class="fn">add_rewrite_endpoint</span>(<span class="str">'loyalty'</span>, <span class="key">EP_ROOT</span> | <span class="key">EP_PAGES</span>);
+});
+
+<span class="comment">// Add menu item</span>
+<span class="fn">add_filter</span>(<span class="str">'woocommerce_account_menu_items'</span>, <span class="fn">function</span>(<span class="key">$items</span>) {
+  <span class="key">$new</span> = [];
+  <span class="fn">foreach</span> (<span class="key">$items</span> <span class="fn">as</span> <span class="key">$key</span> => <span class="key">$label</span>) {
+    <span class="key">$new</span>[<span class="key">$key</span>] = <span class="key">$label</span>;
+    <span class="fn">if</span> (<span class="key">$key</span> === <span class="str">'dashboard'</span>) {
+      <span class="key">$new</span>[<span class="str">'loyalty'</span>] = <span class="str">'⚡ My Level'</span>;
+    }
+  }
+  <span class="fn">return</span> <span class="key">$new</span>;
+});
+
+<span class="comment">// Render template</span>
+<span class="fn">add_action</span>(<span class="str">'woocommerce_account_loyalty_endpoint'</span>, <span class="fn">function</span>() {
+  <span class="fn">wc_get_template_part</span>(<span class="str">'myaccount/loyalty'</span>);
+});
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ FILE STRUCTURE ══════════════════════════════ -->
+<section id="files">
+  <div class="container">
+    <h2>📁 Plugin File Structure</h2>
+    <div class="card">
+      <div class="code-block">
+<span class="comment">wp-content/plugins/gls-loyalty/</span>
+├── <span class="key">gls-loyalty.php</span>          <span class="comment"># Plugin bootstrap + hook registrations</span>
+├── <span class="key">includes/</span>
+│   ├── <span class="str">class-exp-engine.php</span>    <span class="comment"># EXP calc, level recalc, reward issuance</span>
+│   ├── <span class="str">class-account-tab.php</span>   <span class="comment"># My Account tab registration + template</span>
+│   ├── <span class="str">class-reward-manager.php</span><span class="comment"># Coupon/credit generation logic</span>
+│   └── <span class="str">class-notifications.php</span> <span class="comment"># Level-up modal/notice logic</span>
+├── <span class="key">templates/</span>
+│   └── <span class="str">myaccount/loyalty.php</span>   <span class="comment"># My Account loyalty dashboard HTML</span>
+└── <span class="key">assets/</span>
+    ├── <span class="str">css/gls-loyalty.css</span>     <span class="comment"># EXP bar, level badge, modal styles</span>
+    └── <span class="str">js/gls-loyalty.js</span>       <span class="comment"># EXP bar animation, level-up modal JS</span>
+
+<span class="comment">wp-content/themes/{your-theme}/</span>
+└── <span class="key">woocommerce/myaccount/</span>
+    └── <span class="str">loyalty.php</span>             <span class="comment"># Theme override (optional)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ SCOPE ══════════════════════════════ -->
+<section id="scope">
+  <div class="container">
+    <h2>📋 Scope of Work</h2>
+    <div class="scope-grid">
+      <div class="scope-col">
+        <h3 style="color:var(--green);">✅ Included in Deliverable</h3>
+        <div class="scope-item"><div class="si-icon">🔌</div><div class="si-text"><strong>Plugin Setup & Config</strong>GamiPress + WooCommerce add-on installation and full configuration</div></div>
+        <div class="scope-item"><div class="si-icon">⚡</div><div class="si-text"><strong>EXP Engine</strong>Custom PHP hook to award EXP on order completion with configurable rate</div></div>
+        <div class="scope-item"><div class="si-icon">🏆</div><div class="si-text"><strong>Level System</strong>10 levels with exponential thresholds, auto-recalculation, user meta storage</div></div>
+        <div class="scope-item"><div class="si-icon">🎁</div><div class="si-text"><strong>Reward Automation</strong>WooCommerce coupon generation or store credit on each level-up</div></div>
+        <div class="scope-item"><div class="si-icon">👤</div><div class="si-text"><strong>My Account Dashboard</strong>Custom tab with EXP bar, level badge, progress display, reward history</div></div>
+        <div class="scope-item"><div class="si-icon">🎉</div><div class="si-text"><strong>Level-Up Modal</strong>Pokémon-style celebration popup when customer reaches a new level</div></div>
+        <div class="scope-item"><div class="si-icon">🎨</div><div class="si-text"><strong>Pokémon-Style CSS</strong>Full custom styling of all UI elements — EXP bar, badges, modal</div></div>
+      </div>
+      <div class="scope-col">
+        <h3 style="color:var(--red);">⛔ Out of Scope</h3>
+        <div class="scope-item"><div class="si-icon">🤝</div><div class="si-text"><strong>Referral System</strong>EXP for referring friends (can be Phase 2)</div></div>
+        <div class="scope-item"><div class="si-icon">📱</div><div class="si-text"><strong>Mobile App</strong>Native iOS/Android loyalty app</div></div>
+        <div class="scope-item"><div class="si-icon">🏅</div><div class="si-text"><strong>Leaderboard</strong>Public EXP leaderboard (available as add-on)</div></div>
+        <div class="scope-item"><div class="si-icon">🔗</div><div class="si-text"><strong>Social Sharing EXP</strong>Points for social media actions</div></div>
+        <div class="scope-item"><div class="si-icon">📦</div><div class="si-text"><strong>Product-Specific EXP Rates</strong>Different EXP multipliers per product category</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ DELIVERY TIMELINE ══════════════════════════════ -->
+<section id="timeline">
+  <div class="container">
+    <h2>📅 Delivery Timeline</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-num">1</div>
+        <div class="tl-body">
+          <div class="tl-days">Day 1–2</div>
+          <div class="tl-title">Plugin Install & Foundation</div>
+          <div class="tl-tasks">GamiPress + WooCommerce add-on setup · Configure point types · Create 10 rank levels in admin · Verify EXP awards on test purchase</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">2</div>
+        <div class="tl-body">
+          <div class="tl-days">Day 3–4</div>
+          <div class="tl-title">Custom PHP Engine</div>
+          <div class="tl-tasks">Build gls-loyalty plugin · Level recalculation logic · Reward issuance (coupons + credits) · Hook all WooCommerce + GamiPress events</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">3</div>
+        <div class="tl-body">
+          <div class="tl-days">Day 5–6</div>
+          <div class="tl-title">My Account Dashboard UI</div>
+          <div class="tl-tasks">Custom My Account tab · EXP bar HTML/CSS · Level badge display · Reward history section · Progress to next level indicator</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">4</div>
+        <div class="tl-body">
+          <div class="tl-days">Day 7</div>
+          <div class="tl-title">Pokémon-Style Visual Polish</div>
+          <div class="tl-tasks">Animate EXP bar fill · Level-up celebration modal · Level icon badges per level · Responsive design · Cross-browser testing</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">5</div>
+        <div class="tl-body">
+          <div class="tl-days">Day 8</div>
+          <div class="tl-title">Testing & Delivery</div>
+          <div class="tl-tasks">Full end-to-end test (purchase → EXP → level-up → reward) · Edge cases (refunds, manual level override) · Documentation handoff</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+<footer style="background:var(--surface);border-top:1px solid var(--border);padding:40px 24px;text-align:center;">
+  <div class="container">
+    <p style="color:var(--accent);font-weight:700;font-size:1rem;">Gamified Loyalty System — Project Flow Plan</p>
+    <p style="color:var(--muted);font-size:0.84rem;margin-top:8px;">WooCommerce + GamiPress + Custom PHP · Pokémon-Style Design · Full Implementation</p>
+  </div>
+</footer>
+
+</body>
+</html>
